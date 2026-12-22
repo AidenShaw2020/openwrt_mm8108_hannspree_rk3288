@@ -11,6 +11,8 @@ on:
 
 jobs:
   release:
+    # Fork releases require a deliberate manual dispatch.
+    if: github.repository_owner != 'AidenShaw2020' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
