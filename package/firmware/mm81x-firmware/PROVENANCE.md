@@ -7,6 +7,17 @@ The firmware and MF15457 BCF also match [Morse Micro 1.16.4](https://github.com/
 
 The failsafe BCF was found in the vendor OpenWrt commit. Its separate board-specific terms were not independently confirmed. Verify them before publishing a hardware image.
 
+## Source downloads
+
+This optional package downloads all three original files from the vendor
+commit above. OpenWrt caches them in DL_DIR with the prefix
+`mm81x-5f0ee58e89d1-`. For offline builds put your authorized files there
+using that prefix and the names below. Preparation checks SHA-256 again
+before installation. The installed names and board links are unchanged.
+
+The Hannspree profile uses the [Morse feed and board overlay](../../../files/usr/share/licenses/morse/)
+instead. Its failsafe BCF has different bytes. Do not interchange the two sets.
+
 ## SHA-256
 
 - bcf_failsafe.bin — 3ea09b433f20bb423c6a897f9bc83ac767a8c03618916c3ffb80646d0aa54571

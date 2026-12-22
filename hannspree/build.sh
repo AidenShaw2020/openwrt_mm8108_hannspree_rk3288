@@ -155,6 +155,26 @@ dump_rootfs_file() {
 	test -f "$destination"
 }
 
+# Verify vendor notices and firmware in the assembled image.
+check_morse_distribution() {
+	local notices=files/usr/share/licenses/morse name digest rest
+	local copy="$STAGE/morse-distribution.from-rootfs"
+	for name in LICENSE.binaries SOURCES.md SHA256SUMS; do
+		dump_rootfs_file "/usr/share/licenses/morse/$name" "$copy"
+		cmp "$notices/$name" "$copy"
+	done
+	while read -r digest name rest; do
+		[[ $digest =~ ^[0-9a-f]{64}$ && $name =~ ^[a-zA-Z0-9_.-]+[.]bin$ && -z $rest ]]
+		dump_rootfs_file "/lib/firmware/morse/$name" "$copy"
+		[[ $(sha256sum < "$copy" | cut -d ' ' -f1) == "$digest" ]] || {
+			echo "Unexpected firmware content: $name" >&2
+			return 1
+		}
+	done < "$notices/SHA256SUMS"
+	rm -f "$copy"
+}
+check_morse_distribution
+
 dump_rootfs_file /etc/modules.d/morse "$STAGE/morse.modules.from-rootfs"
 grep -Eq '(^|[[:space:]])country=EU($|[[:space:]])' "$STAGE/morse.modules.from-rootfs"
 

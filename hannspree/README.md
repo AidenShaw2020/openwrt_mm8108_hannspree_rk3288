@@ -116,3 +116,16 @@ property, embedded installer and all output hashes.
 The full board DTS in `hannspree/board/` is intentionally kept as a tested,
 versioned input. Compare it with the new kernel's RK3288 DTS when moving across
 kernel versions.
+
+## Firmware notices and verification
+
+The selected feed packages install files under `/lib/firmware/morse`. The
+[board overlay](../files/usr/share/licenses/morse/) adds the matching vendor
+terms, origin notes and a SHA-256 manifest. The build checks these against the
+finished ext4 image. Review all three files whenever the feed changes. Five
+BCFs from NetPrisma and Quectel have no separate vendor license file in the
+pinned firmware tree. Verify their terms before publishing an image.
+
+The separate [mm81x-firmware package](../package/firmware/mm81x-firmware/PROVENANCE.md)
+uses a different firmware set and destination. Its checksums do not apply to
+the feed packages.
