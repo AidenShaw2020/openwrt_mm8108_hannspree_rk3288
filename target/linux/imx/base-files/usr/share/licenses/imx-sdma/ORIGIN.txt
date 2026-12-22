@@ -1,0 +1,20 @@
+NXP SDMA firmware in this OpenWrt i.MX source tree
+
+The files under target/linux/imx/files/firmware/imx/sdma match the
+linux-firmware snapshots below. The WHENCE entries for both names refer
+to LICENSE.sdma_firmware. Both snapshots carry the same license text.
+The matching revision is different for each file. Identify the actual
+firmware in a given kernel using its target configuration.
+
+sdma-imx6q.bin
+SHA-256 8295b3a4e1aa7b41cabca166da2357848fd172203893e94ecb84fe42143f495e
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/imx/sdma/sdma-imx6q.bin
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/WHENCE
+
+sdma-imx7d.bin
+SHA-256 aa9accf2b7fe3f281f5bc442e61c2999942ed03c8335784fe67d86fe8b4fa355
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/55edf5202154/imx/sdma/sdma-imx7d.bin
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/55edf5202154/WHENCE
+
+Original license
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/LICENSE.sdma_firmware
